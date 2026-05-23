@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wandr — Plan Your Perfect Trip</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">wandr</div>
+    <div class="nav-links">
+      <a href="#destinations">Destinations</a>
+      <a href="#budget-section">Budget Planner</a>
+      <a href="#how">How it works</a>
+      <a href="#destinations" class="nav-cta">Start Planning ✈️</a>
+    </div>
+    <div class="nav-right">
+      <div class="theme-switcher" id="theme-switcher"></div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-orbs"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">✦ AI-Powered Trip Planning</div>
+      <h1>Your next adventure,<br><span class="gradient-text">perfectly planned.</span></h1>
+      <div class="hero-quote">"The world is a book, and those who do not travel read only one page."<br><span style="font-style:normal;font-size:12px;color:var(--text3)">— Augustine of Hippo</span></div>
+      <p class="hero-sub">Drag, drop, and discover. Build your dream itinerary in minutes with live budget tracking, smart routing, and handpicked local experiences.</p>
+      <div class="hero-btns">
+        <a href="#destinations" class="btn-primary">Choose Destination ✈️</a>
+        <a href="#budget-section" class="btn-ghost">💰 Set Your Budget</a>
+        <a href="#how" class="btn-ghost btn-sm">See how it works</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-mockup">
+        <div class="mockup-header">
+          <div class="mockup-dot red"></div><div class="mockup-dot yellow"></div><div class="mockup-dot green"></div>
+          <span style="font-size:11px;color:var(--text2);margin-left:8px;font-weight:600">wandr planner</span>
+        </div>
+        <div class="mockup-body">
+          <div class="mockup-dest-row">
+            <div class="mockup-dest-pill" style="color:#F97316;border-color:#F97316;background:#FFF7ED">🇪🇸 Barcelona</div>
+            <div class="mockup-dest-pill" style="color:#6E6E73;border-color:#D2D2D7;background:var(--bg2)">🇫🇷 Paris</div>
+            <div class="mockup-dest-pill" style="color:#6E6E73;border-color:#D2D2D7;background:var(--bg2)">🇯🇵 Tokyo</div>
+          </div>
+          <div class="mockup-schedule">
+            <div class="mockup-day"><div class="mockup-day-title">Day 1</div><div class="mockup-slot" style="border-color:#F97316">⛪ Sagrada Família</div><div class="mockup-slot" style="border-color:#16A34A">🌿 Park Güell</div></div>
+            <div class="mockup-day"><div class="mockup-day-title">Day 2</div><div class="mockup-slot" style="border-color:#0071E3">🏰 Gothic Quarter</div><div class="mockup-slot" style="border-color:#7C3AED">🎭 Palau Música</div></div>
+            <div class="mockup-day"><div class="mockup-day-title">Day 3</div><div class="mockup-slot" style="border-color:#EF4444">🏖️ Barceloneta</div><div class="mockup-slot" style="border-color:#F97316">🍷 El Born Tapas</div></div>
+          </div>
+          <div class="mockup-budget"><div class="mockup-budget-label">Budget used: €1,240 / €1,800 · 68%</div><div class="mockup-budget-bar"><div class="mockup-budget-fill"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-row">
+  <div class="stat-card"><div class="stat-num">13</div><div class="stat-label">Iconic destinations</div></div>
+  <div class="stat-card"><div class="stat-num">130+</div><div class="stat-label">Curated experiences</div></div>
+  <div class="stat-card"><div class="stat-num">$0</div><div class="stat-label">Cost to plan your trip</div></div>
+  <div class="stat-card"><div class="stat-num">∞</div><div class="stat-label">Memories to be made</div></div>
+</div>
+
+<!-- MOTIVATION -->
+<section class="motivation">
+  <div class="motivation-inner">
+    <div>
+      <div class="section-label">Why Wandr Exists</div>
+      <div class="motivation-quote">
+        Travel is the only thing you can buy that makes you richer.
+        <span class="author">— Unknown wise traveler</span>
+      </div>
+      <div style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap">
+        <a href="#destinations" class="btn-primary btn-sm">Start Planning Now ✈️</a>
+        <a href="#budget-section" class="btn-ghost btn-sm">💰 Try Budget Tool</a>
+      </div>
+    </div>
+    <div class="motivation-points">
+      <div class="motivation-point">
+        <div class="motivation-icon">💸</div>
+        <div class="motivation-point-text">
+          <h4>Most people overpay by 40%</h4>
+          <p>Without a plan, you book the wrong hotel, miss the best local spots, and blow your budget in two days. Wandr fixes that — before you even board the plane.</p>
+        </div>
+      </div>
+      <div class="motivation-point">
+        <div class="motivation-icon">⏱️</div>
+        <div class="motivation-point-text">
+          <h4>Plan in 5 minutes, not 5 hours</h4>
+          <p>The average person spends 11 hours planning a trip across 15 browser tabs. Wandr gives you everything in one place — curated, beautiful, and instant.</p>
+        </div>
+      </div>
+      <div class="motivation-point">
+        <div class="motivation-icon">🎯</div>
+        <div class="motivation-point-text">
+          <h4>Every experience, handpicked</h4>
+          <p>No filler. Every attraction, hotel, and restaurant was chosen because it's genuinely worth your time and money. We respect your trip too much to pad it.</p>
+        </div>
+      </div>
+      <div class="motivation-point">
+        <div class="motivation-icon">🗺️</div>
+        <div class="motivation-point-text">
+          <h4>See it before you go</h4>
+          <p>Live map, route visualization, and time planning help you understand exactly what your trip looks like before you leave home.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUDGET SLIDER SECTION -->
+<section class="budget-section" id="budget-section">
+  <div class="budget-section-inner">
+    <div class="section-label" style="margin-bottom:8px">Budget Planner</div>
+    <h2 style="font-size:clamp(26px,3.5vw,40px);font-weight:800;letter-spacing:-1px;margin-bottom:6px">How much do you want to spend?</h2>
+    <p style="font-size:16px;color:var(--text2);margin-bottom:32px">Drag the slider — we'll show you what kind of trip you can have, then take you to the full planner.</p>
+    <div class="budget-hero-num"><span id="landing-budget-display">$2,000</span></div>
+    <div class="budget-tier-badge" id="landing-tier-badge" style="background:rgba(0,113,227,0.1);color:var(--blue);border-color:rgba(0,113,227,0.2)">
+      <span id="landing-tier-icon">✈️</span>
+      <span id="landing-tier-label">Budget Traveler</span>
+    </div>
+    <div class="budget-slider-wrap">
+      <div class="budget-range-track" id="landing-range-track"></div>
+      <input type="range" class="budget-range" id="landing-budget-slider" min="0" max="1000" value="282">
+    </div>
+    <div class="budget-labels"><span>$0</span><span>$5K</span><span>$50K</span><span>$500K</span><span>$1M</span></div>
+    <div class="budget-breakdown-preview">
+      <div class="budget-preview-card"><div class="budget-preview-icon">✈️</div><div class="budget-preview-label">Flights</div><div class="budget-preview-val" id="lbp-flight">$680</div></div>
+      <div class="budget-preview-card"><div class="budget-preview-icon">🏨</div><div class="budget-preview-label">Hotel (2 nights)</div><div class="budget-preview-val" id="lbp-hotel">$280</div></div>
+      <div class="budget-preview-card"><div class="budget-preview-icon">🎯</div><div class="budget-preview-label">Activities</div><div class="budget-preview-val" id="lbp-act">$300</div></div>
+      <div class="budget-preview-card"><div class="budget-preview-icon">🍽️</div><div class="budget-preview-label">Food & Misc</div><div class="budget-preview-val" id="lbp-food">$740</div></div>
+    </div>
+    <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+      <a href="#destinations" class="btn-primary" id="btn-plan-now">Plan my trip with this budget ✈️</a>
+      <button class="btn-ghost" onclick="document.getElementById('landing-budget-slider').value=1000;updateLandingSlider()">👑 Max out the budget</button>
+      <button class="btn-ghost" onclick="document.getElementById('landing-budget-slider').value=150;updateLandingSlider()">🎒 Go budget mode</button>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="destinations" id="destinations">
+  <div style="max-width:1320px;margin:0 auto 40px;padding:0 24px">
+    <div class="section-label" style="margin-bottom:10px">Destinations</div>
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:28px">
+      <h2 style="font-size:clamp(26px,3.5vw,42px);font-weight:800;letter-spacing:-1px;line-height:1.1">13 iconic cities,<br>one seamless planner.</h2>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn-ghost btn-sm" id="btn-random">🎲 Surprise me</button>
+        <button class="btn-ghost btn-sm" id="btn-wishlist-view">❤️ My Wishlist (<span id="wishlist-count">0</span>)</button>
+        <button class="btn-ghost btn-sm" onclick="document.getElementById('destinations').scrollIntoView()">⬆️ Back to top</button>
+      </div>
+    </div>
+    <div class="dest-filter-row" id="dest-filters">
+      <button class="dest-filter-btn active" data-region="all">🌍 All</button>
+      <button class="dest-filter-btn" data-region="europe">🇪🇺 Europe</button>
+      <button class="dest-filter-btn" data-region="americas">🌎 Americas</button>
+      <button class="dest-filter-btn" data-region="asia">🌏 Asia</button>
+      <button class="dest-filter-btn" data-region="middleeast">🏙️ Middle East</button>
+      <button class="dest-filter-btn" data-region="ocean">🏝️ Islands</button>
+      <span class="dest-sort-label">Sort by:</span>
+      <select class="dest-sort-select" id="dest-sort">
+        <option value="default">Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="name">Alphabetical</option>
+      </select>
+    </div>
+  </div>
+  <div class="dest-grid" id="dest-grid" style="padding:0 24px;max-width:1320px;margin:0 auto">
+    <!-- Rendered by JS -->
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="section-header">
+    <div class="section-label">How it works</div>
+    <h2>Plan a trip in under 5 minutes</h2>
+    <p>No more spreadsheets or browser tabs. Everything you need in one beautiful interface.</p>
+  </div>
+  <div class="steps" style="padding:0 24px">
+    <div class="step"><div class="step-num">1</div><div class="step-icon">🗺️</div><h3>Pick your destination</h3><p>Choose from 13 world-class cities — each with handpicked hotels, landmarks, and dining gems.</p></div>
+    <div class="step"><div class="step-num">2</div><div class="step-icon">🎯</div><h3>Set your budget</h3><p>Drag the slider or type your budget. Wandr auto-generates a smart 3-day itinerary, or you drag and drop your own.</p></div>
+    <div class="step"><div class="step-num">3</div><div class="step-icon">📋</div><h3>Generate & share</h3><p>Hit generate for a beautiful shareable itinerary — complete with a live map, costs, hotel, and flight details.</p></div>
+  </div>
+  <div style="text-align:center;margin-top:40px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+    <a href="#destinations" class="btn-primary">Start Planning Now ✈️</a>
+    <a href="#budget-section" class="btn-ghost">💰 Try Budget Slider</a>
+    <a href="#" class="btn-ghost" onclick="document.querySelector('.calc-toggle').click();return false">🧮 Open Calculator</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">wandr ✈️</div>
+      <p>Your world, your way.<br>Plan smarter, travel better, spend less.</p>
+      <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
+        <a href="#destinations" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);padding:7px 14px;border-radius:980px;font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,0.15);transition:all 0.2s">Explore Destinations</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Destinations</h4>
+      <a href="planner.html?dest=barcelona">🇪🇸 Barcelona</a>
+      <a href="planner.html?dest=paris">🇫🇷 Paris</a>
+      <a href="planner.html?dest=rome">🇮🇹 Rome</a>
+      <a href="planner.html?dest=amsterdam">🇳🇱 Amsterdam</a>
+      <a href="planner.html?dest=santorini">🇬🇷 Santorini</a>
+      <a href="planner.html?dest=prague">🇨🇿 Prague</a>
+      <a href="planner.html?dest=lisbon">🇵🇹 Lisbon</a>
+    </div>
+    <div class="footer-col">
+      <h4>More</h4>
+      <a href="planner.html?dest=usa">🇺🇸 New York City</a>
+      <a href="planner.html?dest=germany">🇩🇪 Berlin</a>
+      <a href="planner.html?dest=japan">🇯🇵 Tokyo</a>
+      <a href="planner.html?dest=dubai">🇦🇪 Dubai</a>
+      <a href="planner.html?dest=bali">🇮🇩 Bali</a>
+      <a href="planner.html?dest=maldives">🇲🇻 Maldives</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Wandr. All prices are approximate estimates.</p>
+    <p>Built with ♥ for curious travelers</p>
+  </div>
+</footer>
+
+<!-- FLOATING CALCULATOR -->
+<div class="calc-wrapper" id="calc-wrapper">
+  <button class="calc-toggle" id="calc-toggle" title="Open Calculator">🧮</button>
+  <div class="calculator" id="calculator">
+    <div class="calc-display">
+      <div class="calc-expr" id="calc-expr"></div>
+      <div class="calc-result" id="calc-result">0</div>
+    </div>
+    <div class="calc-keypad">
+      <button class="calc-btn fn" data-action="clear">AC</button>
+      <button class="calc-btn fn" data-action="negate">±</button>
+      <button class="calc-btn fn" data-action="percent">%</button>
+      <button class="calc-btn op" data-op="/">÷</button>
+      <button class="calc-btn" data-num="7">7</button>
+      <button class="calc-btn" data-num="8">8</button>
+      <button class="calc-btn" data-num="9">9</button>
+      <button class="calc-btn op" data-op="*">×</button>
+      <button class="calc-btn" data-num="4">4</button>
+      <button class="calc-btn" data-num="5">5</button>
+      <button class="calc-btn" data-num="6">6</button>
+      <button class="calc-btn op" data-op="-">−</button>
+      <button class="calc-btn" data-num="1">1</button>
+      <button class="calc-btn" data-num="2">2</button>
+      <button class="calc-btn" data-num="3">3</button>
+      <button class="calc-btn op" data-op="+">+</button>
+      <button class="calc-btn zero" data-num="0">0</button>
+      <button class="calc-btn" data-action="decimal">.</button>
+      <button class="calc-btn op equals" data-action="equals">=</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/ai-chat.js"></script>
+<script>
+// ─── DESTINATION CARDS ───────────────────────────────────────────────────────
+const wishlist = new Set(JSON.parse(localStorage.getItem('wandr-wishlist')||'[]'));
+
+function saveWishlist() { localStorage.setItem('wandr-wishlist', JSON.stringify([...wishlist])); }
+
+function renderDestCards(region='all', sort='default') {
+  const grid = document.getElementById('dest-grid');
+  let dests = Object.values(DESTINATIONS);
+  if (region !== 'all') dests = dests.filter(d => d.region === region);
+  if (sort === 'price-asc') dests.sort((a,b) => a.flights.mid - b.flights.mid);
+  else if (sort === 'price-desc') dests.sort((a,b) => b.flights.mid - a.flights.mid);
+  else if (sort === 'name') dests.sort((a,b) => a.name.localeCompare(b.name));
+
+  grid.innerHTML = '';
+  dests.forEach(d => {
+    const inWish = wishlist.has(d.id);
+    const card = document.createElement('div');
+    card.className = 'dest-card';
+    const gb = localStorage.getItem('wandr-global-budget') || '2000';
+    const planUrl = `planner.html?dest=${d.id}&budget=${gb}`;
+    card.innerHTML = `
+      <a href="${planUrl}" style="position:absolute;inset:0;z-index:0"></a>
+      <div class="dest-card-bg" style="background:${d.gradient}">
+        <div style="position:absolute;inset:0;overflow:hidden;opacity:0.12">
+          <div style="position:absolute;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,0.4);top:-60px;right:-40px"></div>
+          <div style="position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,0.2);bottom:20px;left:0"></div>
+        </div>
+      </div>
+      <div class="dest-card-overlay"></div>
+      <button class="dest-wishlist${inWish?' active':''}" data-id="${d.id}" title="Add to wishlist" onclick="toggleWishlist(event,'${d.id}')">${inWish?'❤️':'🤍'}</button>
+      <div class="dest-card-content">
+        <span class="dest-card-flag">${d.flag}</span>
+        <div class="dest-card-name">${d.name}</div>
+        <div class="dest-card-country">${d.country}</div>
+        <div class="dest-card-tags">${d.tags.slice(0,3).map(t=>`<span class="dest-tag">${t}</span>`).join('')}</div>
+        <div class="dest-card-bottom">
+          <div class="dest-from">Flights from <strong>$${d.flights.budget.toLocaleString()}</strong></div>
+          <a href="${planUrl}" class="dest-cta">Plan trip →</a>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+  document.getElementById('wishlist-count').textContent = wishlist.size;
+}
+
+function toggleWishlist(e, id) {
+  e.preventDefault(); e.stopPropagation();
+  if (wishlist.has(id)) wishlist.delete(id); else wishlist.add(id);
+  saveWishlist();
+  renderDestCards(document.querySelector('.dest-filter-btn.active')?.dataset.region||'all', document.getElementById('dest-sort').value);
+}
+
+// Filter buttons
+document.getElementById('dest-filters').addEventListener('click', e => {
+  const btn = e.target.closest('.dest-filter-btn');
+  if (!btn) return;
+  document.querySelectorAll('.dest-filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderDestCards(btn.dataset.region, document.getElementById('dest-sort').value);
+});
+document.getElementById('dest-sort').addEventListener('change', e => {
+  renderDestCards(document.querySelector('.dest-filter-btn.active')?.dataset.region||'all', e.target.value);
+});
+document.getElementById('btn-random').addEventListener('click', () => {
+  const keys = Object.keys(DESTINATIONS);
+  const dest = keys[Math.floor(Math.random()*keys.length)];
+  const gb = localStorage.getItem('wandr-global-budget') || '2000';
+  location.href = `planner.html?dest=${dest}&budget=${gb}`;
+});
+document.getElementById('btn-wishlist-view').addEventListener('click', () => {
+  if (!wishlist.size) { alert('Your wishlist is empty — add some destinations!'); return; }
+  document.querySelectorAll('.dest-filter-btn').forEach(b => b.classList.remove('active'));
+  const grid = document.getElementById('dest-grid');
+  grid.innerHTML = '';
+  [...wishlist].forEach(id => {
+    const d = DESTINATIONS[id]; if(!d) return;
+    const card = document.createElement('div');
+    card.className='dest-card';
+    card.innerHTML=`<a href="planner.html?dest=${d.id}" style="position:absolute;inset:0;z-index:0"></a><div class="dest-card-bg" style="background:${d.gradient}"></div><div class="dest-card-overlay"></div><button class="dest-wishlist active" data-id="${d.id}" onclick="toggleWishlist(event,'${d.id}')">❤️</button><div class="dest-card-content"><span class="dest-card-flag">${d.flag}</span><div class="dest-card-name">${d.name}</div><div class="dest-card-country">${d.country}</div><div class="dest-card-bottom"><div class="dest-from">Flights from <strong>$${d.flights.budget.toLocaleString()}</strong></div><a href="planner.html?dest=${d.id}" class="dest-cta">Plan trip →</a></div></div>`;
+    grid.appendChild(card);
+  });
+});
+
+// ─── LANDING BUDGET SLIDER ────────────────────────────────────────────────────
+function updateLandingSlider() {
+  const slider = document.getElementById('landing-budget-slider');
+  const v = parseInt(slider.value);
+  const budget = sliderToBudget(v);
+  const pct = (v / 1000) * 100;
+  document.getElementById('landing-range-track').style.width = pct + '%';
+
+  const fmt = budget >= 1000000 ? '$1M' : budget >= 1000 ? '$' + (budget/1000).toFixed(budget >= 10000 ? 0 : 1) + 'K' : '$' + budget;
+  document.getElementById('landing-budget-display').textContent = '$' + budget.toLocaleString();
+
+  const tier = getBudgetTier(budget);
+  const badge = document.getElementById('landing-tier-badge');
+  badge.style.background = tier.color + '18';
+  badge.style.color = tier.color;
+  badge.style.borderColor = tier.color + '40';
+  document.getElementById('landing-tier-icon').textContent = tier.icon;
+  document.getElementById('landing-tier-label').textContent = tier.label;
+
+  // Rough breakdown: 35% flight, 25% hotel, 20% activities, 20% food
+  const f = Math.round(budget * 0.35), h = Math.round(budget * 0.25), a = Math.round(budget * 0.20), fd = budget - f - h - a;
+  document.getElementById('lbp-flight').textContent = '$' + f.toLocaleString();
+  document.getElementById('lbp-hotel').textContent = '$' + h.toLocaleString();
+  document.getElementById('lbp-act').textContent = '$' + a.toLocaleString();
+  document.getElementById('lbp-food').textContent = '$' + Math.max(0,fd).toLocaleString();
+
+  // Update plan button with best destination for budget
+  const avgFlight = 650;
+  const dests = Object.values(DESTINATIONS);
+  const affordable = dests.filter(d => d.flights.mid <= budget * 0.4).sort((a,b) => b.flights.mid - a.flights.mid);
+  const pick = affordable[0] || dests[0];
+  document.getElementById('btn-plan-now').href = `planner.html?dest=${pick.id}&budget=${budget}`;
+  document.getElementById('btn-plan-now').textContent = `Plan ${pick.flag} ${pick.name} with $${budget.toLocaleString()} ✈️`;
+}
+
+document.getElementById('landing-budget-slider').addEventListener('input', () => {
+  updateLandingSlider();
+  localStorage.setItem('wandr-global-budget', sliderToBudget(parseInt(document.getElementById('landing-budget-slider').value)));
+});
+
+// Restore saved budget on load
+(function() {
+  const saved = localStorage.getItem('wandr-global-budget');
+  if (saved) {
+    const v = budgetToSlider(parseInt(saved));
+    document.getElementById('landing-budget-slider').value = v;
+  }
+})();
+updateLandingSlider();
+
+// ─── CALCULATOR ───────────────────────────────────────────────────────────────
+let calcState = { display:'0', expr:'', op:null, first:null, newInput:true };
+
+document.getElementById('calc-toggle').addEventListener('click', () => {
+  document.getElementById('calculator').classList.toggle('open');
+});
+
+document.querySelector('.calc-keypad').addEventListener('click', e => {
+  const btn = e.target.closest('.calc-btn'); if(!btn) return;
+  const num = btn.dataset.num, action = btn.dataset.action, op = btn.dataset.op;
+  if (num !== undefined) calcInput(num);
+  else if (op) calcOp(op);
+  else if (action) calcAction(action);
+  renderCalc();
+});
+
+function calcInput(n) {
+  if (calcState.newInput) { calcState.display = n; calcState.newInput = false; }
+  else { calcState.display = calcState.display === '0' ? n : calcState.display + n; }
+}
+function calcOp(op) {
+  calcState.first = parseFloat(calcState.display);
+  calcState.op = op;
+  const sym = {'/':'÷','*':'×','-':'−','+':'+'};
+  calcState.expr = calcState.display + ' ' + sym[op];
+  calcState.newInput = true;
+}
+function calcAction(a) {
+  if (a === 'clear') { Object.assign(calcState,{display:'0',expr:'',op:null,first:null,newInput:true}); }
+  else if (a === 'negate') { calcState.display = (-parseFloat(calcState.display)).toString(); }
+  else if (a === 'percent') { calcState.display = (parseFloat(calcState.display)/100).toString(); }
+  else if (a === 'decimal') { if(calcState.newInput){calcState.display='0.';calcState.newInput=false;} else if(!calcState.display.includes('.')) calcState.display+='.'; }
+  else if (a === 'equals') {
+    if (calcState.op && calcState.first !== null) {
+      const s = parseFloat(calcState.display), r = calcState.op==='/'?calcState.first/s:calcState.op==='*'?calcState.first*s:calcState.op==='+'?calcState.first+s:calcState.first-s;
+      calcState.display = isNaN(r)||!isFinite(r)?'Error':parseFloat(r.toFixed(8)).toString();
+      calcState.expr=''; calcState.op=null; calcState.first=null; calcState.newInput=true;
+    }
+  }
+}
+function renderCalc() {
+  const n = parseFloat(calcState.display);
+  document.getElementById('calc-result').textContent = isNaN(n)||calcState.display==='Error'?calcState.display:parseFloat(calcState.display).toLocaleString('en-US',{maximumFractionDigits:8});
+  document.getElementById('calc-expr').textContent = calcState.expr;
+  document.querySelector('.calc-btn.fn').textContent = (calcState.display!=='0'||!calcState.newInput)?'C':'AC';
+}
+
+renderDestCards();
+
+// ─── SCROLL ANIMATIONS ────────────────────────────────────────────────────
+(function() {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  // Static elements
+  document.querySelectorAll('.stat-card, .motivation-point, .step, .budget-preview-card, .motivation-quote').forEach((el, i) => {
+    el.setAttribute('data-animate', 'fade-up');
+    el.style.transitionDelay = (i * 0.08).toFixed(2) + 's';
+    obs.observe(el);
+  });
+  document.querySelectorAll('.budget-section-inner, .section-header').forEach(el => {
+    el.setAttribute('data-animate', 'fade-up');
+    obs.observe(el);
+  });
+  document.querySelectorAll('.motivation-inner > div').forEach((el, i) => {
+    el.setAttribute('data-animate', 'fade-up');
+    el.style.transitionDelay = (i * 0.1).toFixed(2) + 's';
+    obs.observe(el);
+  });
+
+  // Re-observe dest cards when re-rendered
+  const origRender = renderDestCards;
+  window.renderDestCards = function(region, sort) {
+    origRender(region, sort);
+    document.querySelectorAll('.dest-card').forEach((el, i) => {
+      el.setAttribute('data-animate', 'scale-in');
+      el.style.transitionDelay = Math.min(i * 0.06, 0.5).toFixed(2) + 's';
+      obs.observe(el);
+    });
+  };
+  // Apply to initial render
+  window.renderDestCards();
+})();
+</script>
+</body>
+</html>

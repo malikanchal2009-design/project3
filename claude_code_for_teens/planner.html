@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wandr — Planner</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/planner.css">
+</head>
+<body>
+
+<div class="planner-app">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <a href="index.html" class="btn-back">← Home</a>
+    <div class="topbar-sep"></div>
+    <div class="nav-logo" style="font-size:18px">wandr</div>
+    <div class="topbar-sep"></div>
+    <div class="dest-badge">
+      <span class="flag" id="dest-flag">🌍</span>
+      <span id="dest-name">Loading…</span>
+    </div>
+    <div class="topbar-budget-wrap">
+      <span class="budget-symbol" id="budget-symbol" style="font-size:13px;font-weight:700;color:var(--text2)">$</span>
+      <div class="topbar-slider-outer">
+        <div class="topbar-range-fill" id="topbar-range-fill"></div>
+        <input type="range" class="topbar-budget-range" id="budget-range" min="0" max="1000" value="282">
+      </div>
+      <input class="budget-input" id="budget-input" type="number" placeholder="Budget" value="2000" min="0" max="9999999">
+    </div>
+    <input type="date" class="date-input" id="start-date">
+    <div class="topbar-right">
+      <div class="theme-switcher" id="theme-switcher"></div>
+      <button class="btn-action" id="btn-map" title="Toggle Map">🗺️</button>
+      <button class="btn-action" id="btn-calc-planner" title="Calculator">🧮</button>
+      <button class="btn-action" id="btn-clear" title="Clear Schedule">🗑️</button>
+      <button class="btn-action btn-share" id="btn-share" title="Share">⬆️</button>
+      <button class="btn-generate" id="btn-generate"><span>✨</span> Generate Plan</button>
+    </div>
+  </header>
+
+  <!-- PLANNER BODY -->
+  <div class="planner-body">
+
+    <!-- BROWSE PANEL (LEFT) -->
+    <aside class="browse-panel">
+      <div class="browse-header">
+        <div class="browse-title-row">
+          <div class="browse-title">Places</div>
+          <div class="browse-count" id="browse-count">0 places</div>
+        </div>
+        <input class="browse-search" id="browse-search" placeholder="Search places…" type="text">
+        <div class="browse-chips" id="browse-chips">
+          <button class="browse-chip active" data-type="all">All</button>
+          <button class="browse-chip" data-type="landmark">📍</button>
+          <button class="browse-chip" data-type="nature">🌿</button>
+          <button class="browse-chip" data-type="culture">🎭</button>
+          <button class="browse-chip" data-type="food">🍽️</button>
+          <button class="browse-chip" data-type="activity">⚡</button>
+          <button class="browse-chip" data-type="shopping">🛍️</button>
+        </div>
+        <div class="browse-mini-budget">
+          <div class="bmb-bar-wrap"><div class="bmb-bar" id="bmb-bar"></div></div>
+          <div class="bmb-labels"><span id="bmb-spent">$0 spent</span><span id="bmb-remaining">$0 left</span></div>
+        </div>
+      </div>
+      <div class="browse-list" id="browse-list"></div>
+    </aside>
+
+    <!-- PLAN AREA (CENTER) -->
+    <main class="plan-area">
+      <div class="plan-header">
+        <div class="plan-title">Your 3-Day Plan</div>
+        <div class="plan-header-actions">
+          <button class="btn-action-sm" id="btn-auto-sort">🔄 Smart Sort</button>
+          <button class="btn-action-sm" id="btn-print">🖨️ Print</button>
+        </div>
+      </div>
+      <div class="plan-budget-progress">
+        <div class="plan-budget-bar-track">
+          <div class="plan-budget-bar-fill" id="plan-budget-fill"></div>
+        </div>
+        <div class="plan-budget-labels">
+          <span id="plan-budget-spent">$0 spent</span>
+          <span id="plan-budget-pct">0% of budget</span>
+          <span id="plan-budget-left">$0 remaining</span>
+        </div>
+      </div>
+      <div class="plan-hotel-section" id="plan-hotel-section"></div>
+      <div class="plan-days" id="plan-days"></div>
+    </main>
+
+    <!-- BUDGET PANEL (RIGHT) -->
+    <aside class="budget-panel">
+
+      <div class="panel">
+        <div class="panel-title">💰 Budget Tracker</div>
+        <div class="budget-circle-wrap">
+          <div class="budget-circle">
+            <svg width="110" height="110" viewBox="0 0 110 110">
+              <circle class="budget-circle-bg" cx="55" cy="55" r="46"/>
+              <circle class="budget-circle-fill" id="budget-arc" cx="55" cy="55" r="46" stroke="#0071E3" stroke-dasharray="289" stroke-dashoffset="289"/>
+            </svg>
+            <div class="budget-circle-text">
+              <div class="budget-pct" id="budget-pct">0%</div>
+              <div class="budget-pct-label">used</div>
+            </div>
+          </div>
+        </div>
+        <div class="budget-rows">
+          <div class="budget-row"><div class="budget-row-dot" style="background:#0071E3"></div><div class="budget-row-label">✈️ Flights</div><div class="budget-row-val" id="cost-flight">$0</div></div>
+          <div class="budget-row"><div class="budget-row-dot" style="background:#5AC8FA"></div><div class="budget-row-label">🏨 Hotel (2 nights)</div><div class="budget-row-val" id="cost-hotel">$0</div></div>
+          <div class="budget-row"><div class="budget-row-dot" style="background:#30D158"></div><div class="budget-row-label">🎯 Activities</div><div class="budget-row-val" id="cost-activities">$0</div></div>
+          <div class="budget-row"><div class="budget-row-dot" style="background:#FF9F0A"></div><div class="budget-row-label">🍽️ Food est.</div><div class="budget-row-val" id="cost-food">$0</div></div>
+        </div>
+        <div class="budget-remaining ok" id="budget-remaining-wrap">
+          <div class="budget-remaining-label" id="budget-remaining-label">Remaining</div>
+          <div class="budget-remaining-val" id="budget-remaining">$2,000</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">📋 Summary</div>
+        <div class="summary-items">
+          <div class="summary-item"><span class="summary-key">📍 Destination</span><span class="summary-val" id="sum-dest">—</span></div>
+          <div class="summary-item"><span class="summary-key">📅 Dates</span><span class="summary-val" id="sum-dates">—</span></div>
+          <div class="summary-item"><span class="summary-key">🏨 Hotel</span><span class="summary-val" id="sum-hotel">—</span></div>
+          <div class="summary-item"><span class="summary-key">🎯 Activities</span><span class="summary-val" id="sum-attractions">0 planned</span></div>
+          <div class="summary-item"><span class="summary-key">⏱️ Total time</span><span class="summary-val" id="sum-time">0 hrs</span></div>
+        </div>
+        <div class="summary-total"><span class="summary-total-label">Total Cost</span><span class="summary-total-val" id="sum-total">$0</span></div>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn-generate" style="flex:1;justify-content:center;font-size:12px;padding:8px 12px" id="btn-generate-2">✨ Generate</button>
+          <button class="btn-action" id="btn-export-csv" title="Export CSV">📊</button>
+          <button class="btn-action" id="btn-save" title="Save">💾</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">✈️ Flight Estimates</div>
+        <div id="flight-info" style="font-size:12px;color:var(--text2)">Select a destination.</div>
+      </div>
+
+    </aside>
+  </div>
+
+  <!-- MAP PANEL -->
+  <div class="map-panel" id="map-panel"><div id="map"></div></div>
+
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- SLOT PICKER -->
+<div class="slot-picker" id="slot-picker" style="display:none">
+  <div class="slot-picker-inner" id="slot-picker-inner"></div>
+</div>
+
+<!-- ITINERARY MODAL -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Your Itinerary ✨</div>
+      <button class="modal-close" id="modal-close">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-footer">
+      <button class="btn-ghost" style="padding:9px 18px;font-size:13px" onclick="window.print()">🖨️ Print</button>
+      <button class="btn-primary" style="padding:9px 18px;font-size:13px" id="btn-copy-link">📋 Copy Link</button>
+    </div>
+  </div>
+</div>
+
+<!-- FLOATING CALCULATOR -->
+<div class="calc-wrapper" id="calc-wrapper" style="display:none">
+  <div class="calculator open" id="calculator-planner">
+    <div style="background:var(--bg3);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)">
+      <span style="font-size:12px;font-weight:700;color:var(--text2)">CALCULATOR</span>
+      <button onclick="document.getElementById('calc-wrapper').style.display='none'" style="font-size:16px;color:var(--text3);background:none;border:none;cursor:pointer;padding:0;line-height:1">✕</button>
+    </div>
+    <div class="calc-display">
+      <div class="calc-expr" id="calc-expr-p"></div>
+      <div class="calc-result" id="calc-result-p">0</div>
+    </div>
+    <div class="calc-keypad" id="calc-keypad-planner">
+      <button class="calc-btn fn" data-action="clear">AC</button>
+      <button class="calc-btn fn" data-action="negate">±</button>
+      <button class="calc-btn fn" data-action="percent">%</button>
+      <button class="calc-btn op" data-op="/">÷</button>
+      <button class="calc-btn" data-num="7">7</button>
+      <button class="calc-btn" data-num="8">8</button>
+      <button class="calc-btn" data-num="9">9</button>
+      <button class="calc-btn op" data-op="*">×</button>
+      <button class="calc-btn" data-num="4">4</button>
+      <button class="calc-btn" data-num="5">5</button>
+      <button class="calc-btn" data-num="6">6</button>
+      <button class="calc-btn op" data-op="-">−</button>
+      <button class="calc-btn" data-num="1">1</button>
+      <button class="calc-btn" data-num="2">2</button>
+      <button class="calc-btn" data-num="3">3</button>
+      <button class="calc-btn op" data-op="+">+</button>
+      <button class="calc-btn zero" data-num="0">0</button>
+      <button class="calc-btn" data-action="decimal">.</button>
+      <button class="calc-btn op equals" data-action="equals">=</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/data.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/planner.js"></script>
+<script src="js/ai-chat.js"></script>
+</body>
+</html>
